@@ -1,0 +1,83 @@
+[package]
+name = "x402-agent"
+version = "0.1.0"
+edition = "2021"
+description = "Minimal Rust x402 micropayment agent — EVM (Base/USDC), Stellar, and Solana adapters"
+license = "Apache-2.0"
+readme = "README.md"
+
+[[bin]]
+name = "x402-agent"
+path = "src/main.rs"
+
+[lib]
+name = "x402_agent"
+path = "src/lib.rs"
+
+[[bin]]
+name = "x402-data-server"
+path = "src/data_server.rs"
+
+[[example]]
+name = "bags_agent"
+path = "examples/bags_agent.rs"
+
+[[example]]
+name = "stellar_hacks"
+path = "examples/stellar_hacks.rs"
+
+[[example]]
+name = "liquify_demo"
+path = "examples/liquify_demo.rs"
+
+[[example]]
+name = "stellar_agent"
+path = "examples/stellar_agent.rs"
+
+[dependencies]
+# Async runtime
+tokio = { version = "1", features = ["full"] }
+
+# HTTP client
+reqwest = { version = "0.12", features = ["json", "rustls-tls"], default-features = false }
+
+# HTTP server (mock)
+axum = { version = "0.7", features = ["json"] }
+tower = "0.5"
+
+# Serialization
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+# Encoding
+base64 = "0.22"
+hex = "0.4"
+
+# Crypto — EVM (secp256k1 + EIP-712)
+k256 = { version = "0.13", features = ["ecdsa"] }
+sha3 = "0.10"           # keccak256
+rand = "0.8"
+
+# Crypto — Stellar (ed25519 + SHA-256)
+ed25519-dalek = { version = "2", features = ["rand_core"] }
+sha2 = "0.10"
+
+# Stellar XDR types
+stellar-xdr = { version = "26", features = ["curr"] }
+
+# Error handling
+thiserror = "1"
+anyhow = "1"
+
+# CLI
+clap = { version = "4", features = ["derive", "env"] }
+
+# Logging
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+# Time
+chrono = "0.4"
+
+[dev-dependencies]
+tokio-test = "0.4"

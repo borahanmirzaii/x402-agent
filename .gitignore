@@ -1,0 +1,14 @@
+/target
+.env
+
+# Internal planning docs — not for public repo
+docs/all-hackathons.md
+docs/strategy.md
+docs/reasoning.md
+docs/guidance-ai-workflow.md
+docs/guidance-technical.md
+docs/competitor-implementations.md
+docs/solana-x402.md
+docs/SESSION-REPORT.md
+docs/bags/
+docs/liquify/

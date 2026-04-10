@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>x402-agent logo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+    <style>
+        body { margin: 0; padding: 0; background: #000; display: flex; align-items: center; justify-content: center; height: 100vh; }
+        .logo-container { width: 480px; height: 480px; position: relative; overflow: hidden; border-radius: 24px; }
+        .logo-bg { position: absolute; inset: 0; background: linear-gradient(135deg, #0A1128 0%, #050810 50%, #010103 100%); }
+        .pulse-slow { animation: pulse-op 4s ease-in-out infinite; }
+        @keyframes pulse-op { 0%, 100% { opacity: 0.8; } 50% { opacity: 0.3; } }
+        .data-flow { stroke-dasharray: 400; stroke-dashoffset: 400; animation: flow 4s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
+        .data-flow-secondary { stroke-dasharray: 200; stroke-dashoffset: 200; animation: flow 3s linear infinite reverse; }
+        @keyframes flow { 0% { stroke-dashoffset: 400; } 50% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: -400; } }
+    </style>
+</head>
+<body>
+<div class="logo-container">
+    <div class="logo-bg"></div>
+    <svg viewBox="0 0 480 480" style="position:absolute;width:100%;height:100%;inset:0;z-index:10" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+            <linearGradient id="coreGlow" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#00F0FF" />
+                <stop offset="100%" stop-color="#0055FF" stop-opacity="0" />
+            </linearGradient>
+            <radialGradient id="nodeCore" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#FFFFFF" />
+                <stop offset="50%" stop-color="#00F0FF" />
+                <stop offset="100%" stop-color="#0022AA" stop-opacity="0" />
+            </radialGradient>
+            <linearGradient id="facetLeft" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#0088FF" />
+                <stop offset="60%" stop-color="#0033AA" />
+                <stop offset="100%" stop-color="#000A1F" />
+            </linearGradient>
+            <linearGradient id="facetRight" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#FFFFFF" />
+                <stop offset="30%" stop-color="#00F0FF" />
+                <stop offset="100%" stop-color="#0044FF" />
+            </linearGradient>
+            <linearGradient id="flowMain" x1="0%" y1="100%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#0033FF" stop-opacity="0" />
+                <stop offset="50%" stop-color="#00F0FF" />
+                <stop offset="100%" stop-color="#FFFFFF" />
+            </linearGradient>
+            <filter id="bloom" x="-50%" y="-50%" width="200%" height="200%">
+                <feGaussianBlur in="SourceGraphic" stdDeviation="6" result="blur1" />
+                <feGaussianBlur in="SourceGraphic" stdDeviation="15" result="blur2" />
+                <feMerge>
+                    <feMergeNode in="blur2" />
+                    <feMergeNode in="blur1" />
+                    <feMergeNode in="SourceGraphic" />
+                </feMerge>
+            </filter>
+        </defs>
+        <circle cx="240" cy="200" r="140" fill="url(#coreGlow)" opacity="0.15" class="pulse-slow" />
+        <g transform="translate(240, 200) rotate(-15) translate(-240, -200)">
+            <ellipse cx="240" cy="200" rx="130" ry="130" fill="none" stroke="rgba(0, 85, 255, 0.2)" stroke-width="2" stroke-dasharray="8 12" />
+            <path d="M 120,200 A 120,120 0 1,1 360,200 A 120,120 0 0,1 240,320" fill="none" stroke="#0055FF" stroke-width="12" stroke-linecap="round" opacity="0.4" />
+        </g>
+        <g filter="drop-shadow(0px 20px 30px rgba(0,0,0,0.8))">
+            <polygon points="240,60 215,160 120,185 215,210 240,310" fill="url(#facetLeft)" />
+            <polygon points="240,60 265,160 360,185 265,210 240,310" fill="url(#facetRight)" />
+        </g>
+        <circle cx="240" cy="185" r="12" fill="url(#nodeCore)" filter="url(#bloom)" />
+        <circle cx="240" cy="185" r="28" fill="none" stroke="rgba(0, 240, 255, 0.4)" stroke-width="2" />
+        <line x1="240" y1="145" x2="240" y2="151" stroke="#00F0FF" stroke-width="2" />
+        <line x1="240" y1="219" x2="240" y2="225" stroke="#00F0FF" stroke-width="2" />
+        <line x1="195" y1="185" x2="201" y2="185" stroke="#00F0FF" stroke-width="2" />
+        <line x1="279" y1="185" x2="285" y2="185" stroke="#00F0FF" stroke-width="2" />
+        <path d="M 80,260 C 140,290 200,120 380,110" fill="none" stroke="rgba(0, 240, 255, 0.3)" stroke-width="3" stroke-linecap="round" />
+        <path d="M 90,240 C 160,260 220,100 400,90" fill="none" stroke="url(#flowMain)" stroke-width="10" stroke-linecap="round" filter="url(#bloom)" />
+        <circle cx="90" cy="240" r="4" fill="#00F0FF" />
+        <circle cx="400" cy="90" r="6" fill="#FFFFFF" filter="url(#bloom)" />
+        <text x="240" y="420" font-family="'Space Grotesk', sans-serif" font-weight="700" font-size="28" fill="#FFFFFF" letter-spacing="0.3em" text-anchor="middle" filter="drop-shadow(0px 4px 10px rgba(0,0,0,0.8))">x402</text>
+        <text x="240" y="445" font-family="'JetBrains Mono', monospace" font-weight="400" font-size="9" fill="rgba(0, 240, 255, 0.5)" letter-spacing="0.1em" text-anchor="middle">AUTONOMOUS AGENT</text>
+    </svg>
+</div>
+</body>
+</html>
