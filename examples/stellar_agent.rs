@@ -198,7 +198,7 @@ async fn setup_demo_mode() -> anyhow::Result<AgentConfig> {
     let config = MockServerConfig {
         network: networks::STELLAR_TESTNET.into(),
         asset: assets::USDC_STELLAR_TESTNET.into(),
-        pay_to: "GAAZI4TCR3TY5OJHCTJC2A4QSY6CJWJH5IAJTGKIN2ER7LBNVKOCCWN".into(),
+        pay_to: "GAAZI4TCR3TY5OJHCTJC2A4QSY6CJWJH5IAJTGKIN2ER7LBNVKOCCWN7".into(),
         price: "50000".into(),
         token_name: "USDC".into(),
         token_version: "1".into(),
